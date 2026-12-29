@@ -9,7 +9,8 @@ suite('CsvData file tests', () => {
     ['key', 'en-us', 'de-de', 'hw'],
     ['BBB', 'en BBB', 'de BBB', 'x'],
     ['DDD', 'en DDD', 'de DDD', 'x'],
-    ['FFF', 'en FFF', 'de FFF', 'x']
+    ['FFF', 'en FFF', 'de FFF', 'x'],
+    ['HHH', 'en\nHHH', 'de "HHH";\n, HHH', 'x']
   ];
 
   [

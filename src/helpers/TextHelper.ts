@@ -27,6 +27,16 @@ export default class TextHelper {
     return value;
   }
 
+  /**
+   * Replace line breaks with \n, a quoted string in a locale file cannot span multiple lines
+   *
+   * @param value
+   */
+  public static escapeLineBreaks(value: string | null): string {
+    // Excel cells can also contain numbers
+    return String(value).replace(/\r\n|\r|\n/g, "\\n");
+  }
+
   //start: "declare interface {", line: "some_id: string;", end: "}" 
   public static findPositionTs : IFindPositionRegexSet = {
     start: /^\s*declare\s*interface\s*(\w+)\s*\{\s*$/,

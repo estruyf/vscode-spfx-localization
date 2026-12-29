@@ -1,5 +1,8 @@
 
 import * as assert from 'assert';
+import * as fs from 'fs';
+import * as path from 'path';
+import Logging from '../commands/Logging';
 import CsvHelper from '../helpers/CsvHelper';
 import { LocaleKeyValue } from '../models/LocaleKeyValue';
 import { CsvDataArray } from '../helpers/CsvDataArray';
@@ -108,5 +111,36 @@ suite('CsvHelper.findInsertPosition typescript tests', () => {
       ];
       assert.deepStrictEqual(actual, expected);
     });
+
+    test(`${name} multiline value`, () => {
+      const warnings: string[] = [];
+      const warning = Logging.warning;
+      Logging.warning = msg => warnings.push(msg);
+      testOne([
+        ['key', 'en-us', 'de-de', 'hw'],
+        ['BBB', 'en\nBBB', 'de BBB', 'x'],
+      ], [{ key: 'BBB', value: 'en\\nBBB' }], 'en-us', 'hw');
+      Logging.warning = warning;
+      assert.deepStrictEqual(warnings, []);
+    });
+  });
+});
+
+suite('CsvHelper.startCsvImporting tests', () => {
+
+  test('multiline value', async () => {
+    const csvData = new CsvDataArray([
+      ['key', 'en-us', 'hw'],
+      ['BBB', 'en\nBBB', 'x'],
+    ]);
+    // Without a workspace, the locale files are created relative to the helpers folder
+    const folder = path.join(__dirname, '../helpers/testdata98793');
+    const file = path.join(folder, 'en-us.js');
+    fs.mkdirSync(folder);
+    await CsvHelper.startCsvImporting(csvData, 'hw', [{ key: 'hw', value: 'testdata98793/{locale}.js' }]);
+    const actual = fs.readFileSync(file, 'utf8');
+    fs.unlinkSync(file);
+    fs.rmdirSync(folder);
+    assert.ok(actual.includes('BBB: "en\\nBBB"'), actual);
   });
 });
