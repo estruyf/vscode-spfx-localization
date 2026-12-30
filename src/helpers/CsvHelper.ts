@@ -169,8 +169,8 @@ export default class CsvHelper {
           csvData.setValue(rowIndex, locale.idx, keyValue.value);
           rowModified = true;
         } else {
-          // A line break in the CSV is written as \n in the locale file
-          if (TextHelper.escapeLineBreaks(existingValue) !== keyValue.value) {
+          // Line breaks and double quotes in the CSV are escaped in the locale file
+          if (TextHelper.escapeValue(existingValue) !== TextHelper.escapeValue(keyValue.value)) {
             if (allowOverwrite) {
               csvData.setValue(rowIndex, locale.idx, keyValue.value);
               rowModified = true;
