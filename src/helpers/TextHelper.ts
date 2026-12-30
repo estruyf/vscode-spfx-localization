@@ -28,13 +28,16 @@ export default class TextHelper {
   }
 
   /**
-   * Replace line breaks with \n, a quoted string in a locale file cannot span multiple lines
+   * Escape line breaks and double quotes, so the value can be used in a double quoted string in a locale file
    *
    * @param value
    */
-  public static escapeLineBreaks(value: string | null): string {
+  public static escapeValue(value: string | null): string {
     // Excel cells can also contain numbers
-    return String(value).replace(/\r\n|\r|\n/g, "\\n");
+    return String(value)
+      .replace(/\r\n|\r|\n/g, "\\n")
+      // Values that were exported from a locale file can already contain \"
+      .replace(/\\.|"/g, match => match === `"` ? `\\"` : match);
   }
 
   //start: "declare interface {", line: "some_id: string;", end: "}" 

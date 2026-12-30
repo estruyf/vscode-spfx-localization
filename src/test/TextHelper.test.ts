@@ -131,16 +131,23 @@ suite('TextHelper.findInsertPosition javascript tests', () => {
 
 });
 
-suite('TextHelper.escapeLineBreaks tests', () => {
+suite('TextHelper.escapeValue tests', () => {
 
   test('LF', () => {
-    assert.strictEqual(TextHelper.escapeLineBreaks('one\ntwo\n'), 'one\\ntwo\\n');
+    assert.strictEqual(TextHelper.escapeValue('one\ntwo\n'), 'one\\ntwo\\n');
   });
   test('CRLF', () => {
-    assert.strictEqual(TextHelper.escapeLineBreaks('one\r\n\r\ntwo'), 'one\\n\\ntwo');
+    assert.strictEqual(TextHelper.escapeValue('one\r\n\r\ntwo'), 'one\\n\\ntwo');
   });
   test('already escaped', () => {
-    assert.strictEqual(TextHelper.escapeLineBreaks('one\\ntwo'), 'one\\ntwo');
+    assert.strictEqual(TextHelper.escapeValue('one\\ntwo'), 'one\\ntwo');
+    assert.strictEqual(TextHelper.escapeValue('say \\"hi\\"'), 'say \\"hi\\"');
+  });
+  test('double quotes', () => {
+    assert.strictEqual(TextHelper.escapeValue('say "hi"'), 'say \\"hi\\"');
+  });
+  test('double quote after an escaped backslash', () => {
+    assert.strictEqual(TextHelper.escapeValue('"C:\\\\"'), '\\"C:\\\\\\"');
   });
 
 });

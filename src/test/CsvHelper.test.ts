@@ -112,26 +112,32 @@ suite('CsvHelper.findInsertPosition typescript tests', () => {
       assert.deepStrictEqual(actual, expected);
     });
 
-    test(`${name} multiline value`, () => {
-      const warnings: string[] = [];
-      const warning = Logging.warning;
-      Logging.warning = msg => warnings.push(msg);
-      testOne([
-        ['key', 'en-us', 'de-de', 'hw'],
-        ['BBB', 'en\nBBB', 'de BBB', 'x'],
-      ], [{ key: 'BBB', value: 'en\\nBBB' }], 'en-us', 'hw');
-      Logging.warning = warning;
-      assert.deepStrictEqual(warnings, []);
+    [
+      { title: 'multiline value', cell: 'en\nBBB', value: 'en\\nBBB' },
+      { title: 'double quotes', cell: 'en "BBB"', value: 'en \\"BBB\\"' },
+      { title: 'double quotes in a single quoted string', cell: 'en "BBB"', value: 'en "BBB"' }
+    ].forEach(({ title, cell, value }) => {
+      test(`${name} ${title}`, () => {
+        const warnings: string[] = [];
+        const warning = Logging.warning;
+        Logging.warning = msg => warnings.push(msg);
+        testOne([
+          ['key', 'en-us', 'de-de', 'hw'],
+          ['BBB', cell, 'de BBB', 'x'],
+        ], [{ key: 'BBB', value }], 'en-us', 'hw');
+        Logging.warning = warning;
+        assert.deepStrictEqual(warnings, []);
+      });
     });
   });
 });
 
 suite('CsvHelper.startCsvImporting tests', () => {
 
-  test('multiline value', async () => {
+  const importValue = async (value: string): Promise<string> => {
     const csvData = new CsvDataArray([
       ['key', 'en-us', 'hw'],
-      ['BBB', 'en\nBBB', 'x'],
+      ['BBB', value, 'x'],
     ]);
     // Without a workspace, the locale files are created relative to the helpers folder
     const folder = path.join(__dirname, '../helpers/testdata98793');
@@ -141,6 +147,16 @@ suite('CsvHelper.startCsvImporting tests', () => {
     const actual = fs.readFileSync(file, 'utf8');
     fs.unlinkSync(file);
     fs.rmdirSync(folder);
+    return actual;
+  };
+
+  test('multiline value', async () => {
+    const actual = await importValue('en\nBBB');
     assert.ok(actual.includes('BBB: "en\\nBBB"'), actual);
+  });
+
+  test('double quotes', async () => {
+    const actual = await importValue('en "BBB"');
+    assert.ok(actual.includes('BBB: "en \\"BBB\\""'), actual);
   });
 });
