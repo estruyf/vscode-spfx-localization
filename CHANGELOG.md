@@ -1,5 +1,9 @@
 # Change Log
 
+## [1.10.3] - 2026-12-30
+
+- [#36](https://github.com/estruyf/vscode-spfx-localization/pull/36): Fix for double quotes in labels. Double quotes are now escaped in the locale files when importing or inserting a localization key, and the export no longer sees these labels as changed. Thanks to [Jackson Tai](https://github.com/JacksonTai2007).
+
 ## [1.10.2] - 2026-12-30
 
 - [#15](https://github.com/estruyf/vscode-spfx-localization/issues/15): Fix for multiline labels. Line breaks are now written as `\n` in the locale files when importing or inserting a localization key, and the export no longer sees these labels as changed. Thanks to [Jackson Tai](https://github.com/JacksonTai2007).
