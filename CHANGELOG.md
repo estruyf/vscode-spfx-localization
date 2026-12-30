@@ -1,5 +1,9 @@
 # Change Log
 
+## [1.10.2] - 2026-12-30
+
+- [#15](https://github.com/estruyf/vscode-spfx-localization/issues/15): Fix for multiline labels. Line breaks are now written as `\n` in the locale files when importing or inserting a localization key, and the export no longer sees these labels as changed. Thanks to [Jackson Tai](https://github.com/JacksonTai2007).
+
 ## [1.10.1] - 2026-10-26
 
 - [#34](https://github.com/estruyf/vscode-spfx-localization/pull/34): Updated `@nbelyh/exceljs` to `4.4.0`, which brings in the upstream exceljs 4.4.0 bug fixes and fixes for tables, `spliceRows` and the streaming reader. Adding a row to an XLSX label file now also grows the table's filter range, which used to stop one row short of the table. Thanks to [Nikolay Belykh](https://github.com/nbelyh).
