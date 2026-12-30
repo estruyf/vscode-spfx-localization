@@ -12,6 +12,7 @@ import { COMMENT_HEADER, KEY_HEADER, LOCALE_HEADER, TIMESTAMP_HEADER } from "../
 import { ICsvData } from "./CsvData";
 import { CsvDataArray } from "./CsvDataArray";
 import { CsvDataExcel } from "./CsvDataExcel";
+import TextHelper from "./TextHelper";
 
 export default class CsvHelper {
 
@@ -168,7 +169,8 @@ export default class CsvHelper {
           csvData.setValue(rowIndex, locale.idx, keyValue.value);
           rowModified = true;
         } else {
-          if (existingValue !== keyValue.value) {
+          // A line break in the CSV is written as \n in the locale file
+          if (TextHelper.escapeLineBreaks(existingValue) !== keyValue.value) {
             if (allowOverwrite) {
               csvData.setValue(rowIndex, locale.idx, keyValue.value);
               rowModified = true;

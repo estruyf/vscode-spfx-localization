@@ -47,7 +47,7 @@ define([], () => {
 `;
 
           fileContents += `  return {
-    ${resourceKeys.map(k => `${k.key}: "${k.label}"`).join(`,\n    `)}
+    ${resourceKeys.map(k => `${k.key}: "${TextHelper.escapeLineBreaks(k.label)}"`).join(`,\n    `)}
   };
 });`;
           // Start creating the file

@@ -130,3 +130,17 @@ suite('TextHelper.findInsertPosition javascript tests', () => {
   });
 
 });
+
+suite('TextHelper.escapeLineBreaks tests', () => {
+
+  test('LF', () => {
+    assert.strictEqual(TextHelper.escapeLineBreaks('one\ntwo\n'), 'one\\ntwo\\n');
+  });
+  test('CRLF', () => {
+    assert.strictEqual(TextHelper.escapeLineBreaks('one\r\n\r\ntwo'), 'one\\n\\ntwo');
+  });
+  test('already escaped', () => {
+    assert.strictEqual(TextHelper.escapeLineBreaks('one\\ntwo'), 'one\\ntwo');
+  });
+
+});
