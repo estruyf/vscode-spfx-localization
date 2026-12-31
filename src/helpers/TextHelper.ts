@@ -28,6 +28,17 @@ export default class TextHelper {
   }
 
   /**
+   * Strip the comment behind a quoted string
+   *
+   * @param value
+   */
+  public static stripComment(value: string): string {
+    // The quoted string, an optional comma and the start of the comment
+    const matches = value.match(/^((["'`])(?:\\.|(?!\2)[^\\])*\2)(?:\s*,)?\s*\/[/*]/);
+    return matches !== null ? matches[1] : value;
+  }
+
+  /**
    * Escape line breaks, double quotes and backslashes that are not part of an escape, so the value can be used in a double quoted string in a locale file
    *
    * @param value

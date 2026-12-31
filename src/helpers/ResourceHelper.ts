@@ -80,6 +80,7 @@ export default class ResourceHelper {
               keyName = keyName.trim();
               let keyValue = lineVal.substring((colonIdx + 1));
               keyValue = keyValue.trim();
+              keyValue = TextHelper.stripComment(keyValue);
               keyValue = TextHelper.stripQuotes(keyValue);
 
               // Add the key and value to the array
