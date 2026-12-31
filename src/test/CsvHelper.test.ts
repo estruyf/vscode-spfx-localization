@@ -115,7 +115,8 @@ suite('CsvHelper.findInsertPosition typescript tests', () => {
     [
       { title: 'multiline value', cell: 'en\nBBB', value: 'en\\nBBB' },
       { title: 'double quotes', cell: 'en "BBB"', value: 'en \\"BBB\\"' },
-      { title: 'double quotes in a single quoted string', cell: 'en "BBB"', value: 'en "BBB"' }
+      { title: 'double quotes in a single quoted string', cell: 'en "BBB"', value: 'en "BBB"' },
+      { title: 'trailing backslash', cell: 'en BBB\\', value: 'en BBB\\\\' }
     ].forEach(({ title, cell, value }) => {
       test(`${name} ${title}`, () => {
         const warnings: string[] = [];
@@ -158,5 +159,10 @@ suite('CsvHelper.startCsvImporting tests', () => {
   test('double quotes', async () => {
     const actual = await importValue('en "BBB"');
     assert.ok(actual.includes('BBB: "en \\"BBB\\""'), actual);
+  });
+
+  test('trailing backslash', async () => {
+    const actual = await importValue('en BBB\\');
+    assert.ok(actual.includes('BBB: "en BBB\\\\"'), actual);
   });
 });

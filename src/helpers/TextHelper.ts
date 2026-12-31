@@ -28,16 +28,16 @@ export default class TextHelper {
   }
 
   /**
-   * Escape line breaks and double quotes, so the value can be used in a double quoted string in a locale file
+   * Escape line breaks, double quotes and backslashes that are not part of an escape, so the value can be used in a double quoted string in a locale file
    *
    * @param value
    */
   public static escapeValue(value: string | null): string {
     // Excel cells can also contain numbers
     return String(value)
-      .replace(/\r\n|\r|\n/g, "\\n")
-      // Values that were exported from a locale file can already contain \"
-      .replace(/\\.|"/g, match => match === `"` ? `\\"` : match);
+      // Values that were exported from a locale file can already contain escapes, like \" or \u00e9
+      .replace(/\\(?:u[\da-fA-F]{4}|u\{[\da-fA-F]+\}|x[\da-fA-F]{2}|[^ux\r\n])|["\\]/g, match => match.length === 1 ? `\\${match}` : match)
+      .replace(/\r\n|\r|\n/g, "\\n");
   }
 
   //start: "declare interface {", line: "some_id: string;", end: "}" 
