@@ -149,5 +149,15 @@ suite('TextHelper.escapeValue tests', () => {
   test('double quote after an escaped backslash', () => {
     assert.strictEqual(TextHelper.escapeValue('"C:\\\\"'), '\\"C:\\\\\\"');
   });
+  test('trailing backslash', () => {
+    assert.strictEqual(TextHelper.escapeValue('C:\\temp\\'), 'C:\\temp\\\\');
+    assert.strictEqual(TextHelper.escapeValue('C:\\temp\\\\'), 'C:\\temp\\\\');
+    assert.strictEqual(TextHelper.escapeValue('C:\\temp\\\ntwo'), 'C:\\temp\\\\\\ntwo');
+  });
+  test('unicode and hex escapes', () => {
+    assert.strictEqual(TextHelper.escapeValue('\\u00e9 \\u{e9} \\xe9'), '\\u00e9 \\u{e9} \\xe9');
+    assert.strictEqual(TextHelper.escapeValue('C:\\users'), 'C:\\\\users');
+    assert.strictEqual(TextHelper.escapeValue('C:\\xampp'), 'C:\\\\xampp');
+  });
 
 });
